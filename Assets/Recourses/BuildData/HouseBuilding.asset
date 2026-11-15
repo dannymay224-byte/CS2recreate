@@ -17,7 +17,7 @@ MonoBehaviour:
   prefab: {fileID: 5336893660241286053, guid: 91f5533153c294c48bd2bf84f25d771c, type: 3}
   groundRequirement: 0
   allowRandomRotation: 0
-  requiresRoad: 1
-  roadSearchRing: 8
+  requiresRoad: 0
+  roadSearchRing: 1
   faceRoad: 1
-  cost: 0
+  cost: 200

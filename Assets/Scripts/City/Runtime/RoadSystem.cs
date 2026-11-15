@@ -27,6 +27,12 @@ namespace City.Runtime
         [SerializeField] CityGrid grid;
         [SerializeField] RoadTileSet tileSet;
 
+        [Header("Економіка")]
+        [SerializeField] float roadCost = 50f;
+
+        [Range(0f, 1f)]
+        [SerializeField] float refundRatio = 0.5f;
+
         [Header("Міст")]
         [Tooltip("Середина мосту, наприклад Street_Bridge_Water. Ставиться там, де земля провалилась " +
                  "під площину забудови. Порожнє поле означає, що вода лишається непрохідною.")]
@@ -180,7 +186,15 @@ namespace City.Runtime
 
         public bool Build(Vector2Int cell) => BuildBlock(BlockOf(cell));
 
-        public bool Demolish(Vector2Int cell) => Roads.Remove(BlockOf(cell));
+        public bool Demolish(Vector2Int cell)
+        {
+            if (!Roads.Remove(BlockOf(cell))) return false;
+
+            var economy = EconomyManager.Instance;
+            if (economy != null) economy.AddMoney(roadCost * refundRatio);
+
+            return true;
+        }
 
         /// <summary>Чи можна тут будувати. Нічого не змінює, тому годиться і для превью.</summary>
         public bool CanBuildBlock(Vector2Int block)
@@ -251,9 +265,12 @@ namespace City.Runtime
         public bool BuildBlock(Vector2Int block)
         {
             if (!CanBuildBlock(block)) return false;
-            if (EconomyManager.Instance.Spend(50f))
-                return Roads.Add(block);
-            return false;
+            if (Roads.Has(block)) return false;
+
+            var economy = EconomyManager.Instance;
+            if (economy != null && !economy.Spend(roadCost)) return false;
+
+            return Roads.Add(block);
         }
 
         /// <summary>
@@ -312,7 +329,6 @@ namespace City.Runtime
         {
             if (!_views.TryGetValue(block, out var view)) return;
             _views.Remove(block);
-            EconomyManager.Instance.AddMoney(150f);
             if (view.Variant >= 0) Release(view.Variant, view.Visual);
             if (view.Root != null) Destroy(view.Root.gameObject);
         }

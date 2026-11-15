@@ -7,9 +7,9 @@ namespace City.Runtime
     {
         public enum GroundRequirement
         {
-            IsFlat,   
-            IsWater, 
-            IsBlocked   
+            IsFlat,
+            IsWater,
+            IsBlocked
         }
         public string displayName = "Building";
 
@@ -27,8 +27,12 @@ namespace City.Runtime
         [Tooltip("Чи обов'язково мати дорогу поруч.")]
         public bool requiresRoad = true;
 
-        [Tooltip("На скільки клітинок навколо шукати дорогу. 1 = дорога має торкатися будівлі.")]
+        [Tooltip("На скільки клітинок навколо шукати дорогу. 1 = дорога має торкатися будівлі. " +
+                 "Для прилипання постав більше, інакше прилипати буде нізвідки.")]
         [Min(1)] public int roadSearchRing = 1;
+
+        [Tooltip("Притискати будівлю впритул до знайденої дороги.")]
+        public bool snapToRoad = true;
 
         [Tooltip("Повертати будівлю фасадом до знайденої дороги.")]
         public bool faceRoad = true;

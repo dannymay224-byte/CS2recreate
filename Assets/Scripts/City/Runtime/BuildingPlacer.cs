@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.Data.Common;
 using City.Core;
-using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -62,7 +60,7 @@ namespace City.Runtime
     {
         public static BuildingPlacer Instance { get; private set; }
 
-     [SerializeField] CityGrid grid;
+        [SerializeField] CityGrid grid;
         [SerializeField] RoadSystem roadSystem;
 
         [Header("Превʼю")]
@@ -70,7 +68,7 @@ namespace City.Runtime
         [SerializeField] Material invalidMaterial;
 
         [SerializeField] BuildingDef selected;
-        
+
         public BuildingGrid Buildings { get; } = new BuildingGrid();
         public PlacementCheck LastCheck { get; private set; }
 
@@ -79,12 +77,9 @@ namespace City.Runtime
         Material _ghostMaterial;
         Transform _root;
         readonly List<Renderer> _ghostRenderers = new List<Renderer>();
-        private List<HouseBuilding> houseBuildings = new List<HouseBuilding>();
+        readonly List<HouseBuilding> houseBuildings = new List<HouseBuilding>();
 
-        public List<HouseBuilding> HouseBuilding()
-        {
-            return houseBuildings;
-        }
+        public IReadOnlyList<HouseBuilding> Houses => houseBuildings;
         void Awake()
         {
             Instance = this;
@@ -162,6 +157,13 @@ namespace City.Runtime
                     footprint = CityGrid.Footprint(centerCell, def.size, facing);
                     RoadQuery.TryFindAdjacent(roads, footprint, def.roadSearchRing, out road);
                 }
+
+                if (def.snapToRoad && road.Found && road.Distance > 1)
+                {
+                    centerCell += road.Side.Offset() * (road.Distance - 1);
+                    footprint = CityGrid.Footprint(centerCell, def.size, facing);
+                    RoadQuery.TryFindAdjacent(roads, footprint, def.roadSearchRing, out road);
+                }
             }
 
             if (!grid.IsInsideTerrain(footprint))
@@ -217,7 +219,13 @@ namespace City.Runtime
                 : CreatePlaceholderView(check.Footprint, pos, rot);
 
             view.name = $"{def.displayName}_{check.Footprint.xMin}_{check.Footprint.yMin}";
-            view.GetComponent<Building>().OnBuild();
+
+            var building = view.GetComponent<Building>();
+            if (building != null)
+            {
+                building.SetRoadAccess(check.Road.Found, check.Road.RoadCell, def.requiresRoad);
+                building.OnBuild();
+            }
             var placed = new PlacedBuilding
             {
                 Footprint = check.Footprint,
@@ -238,7 +246,15 @@ namespace City.Runtime
         public bool Demolish(Vector2Int cell)
         {
             if (!Buildings.RemoveAt(cell, out var b)) return false;
-            if (b.View != null) Destroy(b.View);
+
+            if (b.View != null)
+            {
+                var house = b.View.GetComponent<HouseBuilding>();
+                if (house != null) houseBuildings.Remove(house);
+
+                Destroy(b.View);
+            }
+
             return true;
         }
 
@@ -246,7 +262,27 @@ namespace City.Runtime
         {
             return grid.FootprintCenterOnPlane(f);
         }
-        
+
+#if UNITY_EDITOR
+        void OnDrawGizmos()
+        {
+            if (grid == null || selected == null) return;
+
+            var f = LastCheck.Footprint;
+            if (f.width <= 0 || f.height <= 0) return;
+
+            var center = grid.FootprintCenterOnPlane(f);
+            var size = new Vector3(f.width * grid.CellSize, 0.05f, f.height * grid.CellSize);
+
+            Gizmos.color = LastCheck.Valid
+                ? new Color(0.25f, 1f, 0.45f)
+                : new Color(1f, 0.3f, 0.25f);
+
+            Gizmos.DrawWireCube(center, size);
+            Gizmos.DrawWireCube(center + Vector3.up * 0.4f, size);
+        }
+#endif
+
         void UpdateGhost(PlacementCheck check)
         {
             EnsureGhost(selected);

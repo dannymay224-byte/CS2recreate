@@ -191,7 +191,8 @@ namespace City.Runtime
         void Update()
         {
             if (statusText != null)
-                statusText.text = _category == Category.Buildings && placer != null
+                statusText.text = placer != null
+                                  && (_category == Category.Buildings || _category == Category.Decorations)
                     ? placer.LastCheck.Message
                     : string.Empty;
 
