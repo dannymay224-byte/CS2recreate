@@ -1,30 +1,33 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class WorkBuilding : Building
 {
-    public int maxWorkers;
-    public Transform entrancePoint;
-    private int _currentWorkers;
+    [Header("Економіка")]
+    public float BuildCost = 500f;
+    public float MaintenanceCost = 15f;
+    public float DailyIncome = 40f;
 
-    public bool HasFreeSlot()
+    public override void OnBuild()
     {
-        return _currentWorkers < maxWorkers;
+        var lighting = LightingManager.Instance;
+        if (lighting != null) lighting.OnEvening += ProcessDayEconomy;
+
+        base.OnBuild();
     }
 
-    public void RegisterWorker()
+    private void ProcessDayEconomy()
     {
-        _currentWorkers++;
+        float income = HasRoadAccess ? DailyIncome : 0f;
+
+        if (EconomyManager.Instance != null)
+            EconomyManager.Instance.AddMoney(income - MaintenanceCost);
     }
 
-    public void FireWorker()
+    private void OnDestroy()
     {
-        _currentWorkers=Mathf.Max(0,_currentWorkers-1);
-    }
+        var lighting = LightingManager.Instance;
+        if (lighting == null) return;
 
-    public Vector3 GetEntrancePosition()
-    {
-        return entrancePoint.position;
+        lighting.OnEvening -= ProcessDayEconomy;
     }
 }
