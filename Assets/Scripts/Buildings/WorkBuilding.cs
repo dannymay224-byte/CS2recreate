@@ -6,7 +6,21 @@ public class WorkBuilding : Building
     public float BuildCost = 500f;
     public float MaintenanceCost = 15f;
     public float DailyIncome = 40f;
+    public int JobSlots = 6;
+    public int TakenJobs { get; private set; }
+    public int FreeJobs => Mathf.Max(0, TakenJobs - JobSlots);
 
+    public bool TryTakeJob()
+    {
+        if (TakenJobs >= JobSlots) return false;
+        TakenJobs++;
+        return true;
+    }
+
+    public void ReleaseJob()
+    {
+        TakenJobs--;
+    }
     public override void OnBuild()
     {
         var lighting = LightingManager.Instance;

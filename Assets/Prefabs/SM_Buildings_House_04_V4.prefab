@@ -405,10 +405,10 @@ GameObject:
   - component: {fileID: 944864124754422089}
   - component: {fileID: 1496505249770513979}
   - component: {fileID: 7116822619652784199}
-  - component: {fileID: 6169031368311247218}
   - component: {fileID: 4771887929607054530}
   - component: {fileID: 4659824135215681960}
   - component: {fileID: 948280075950060660}
+  - component: {fileID: 4534926929926060438}
   m_Layer: 6
   m_Name: SM_Buildings_House_04_V4
   m_TagString: Untagged
@@ -490,28 +490,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &6169031368311247218
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7044817226657588981}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3752865712178200531, guid: 29d689a2252c52947b4693d93e177ab7, type: 3}
 --- !u!114 &4771887929607054530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -529,13 +507,10 @@ MonoBehaviour:
   IsBuilt: 0
   MaxLivingPeopleInHouse: 5
   SpawnInterval: 3
-  HumanPrefab: {fileID: 0}
   SpawnPoint: {fileID: 2584339973715095937}
-  JobSearchRadius: 45
   BuildCost: 500
   MaintenanceCost: 15
   TaxPerResident: 50
-  WorkZone: {fileID: 6325125253950291437}
 --- !u!208 &4659824135215681960
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -564,7 +539,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7bdf0875ed72644aaddc442da2c4300, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  houseBuilding: {fileID: 0}
   happiness: 100
+--- !u!65 &4534926929926060438
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7044817226657588981}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 8.063221, y: 20.400429, z: 12.00001}
+  m_Center: {x: -0.21839035, y: 10.199787, z: 0.49999642}
 --- !u!1 &8565066572934239862
 GameObject:
   m_ObjectHideFlags: 0

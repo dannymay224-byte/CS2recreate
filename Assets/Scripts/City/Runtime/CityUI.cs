@@ -145,6 +145,7 @@ namespace City.Runtime
         void SelectItem(int index)
         {
             _selected = index;
+            CityAudio.Click();
             Apply();
         }
 

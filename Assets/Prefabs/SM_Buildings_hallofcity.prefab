@@ -180,7 +180,7 @@ GameObject:
   - component: {fileID: 8917670927787821216}
   - component: {fileID: 4292379534531422136}
   - component: {fileID: -415965810282798825}
-  - component: {fileID: 581699147866686831}
+  - component: {fileID: -3775628133976733417}
   m_Layer: 6
   m_Name: SM_Buildings_hallofcity
   m_TagString: Untagged
@@ -290,9 +290,10 @@ MonoBehaviour:
   data: {fileID: 0}
   Preview: {fileID: 7118555714681553779}
   IsBuilt: 0
-  maxWorkers: 25
-  entrancePoint: {fileID: 8413546767937895617}
---- !u!65 &581699147866686831
+  BuildCost: 500
+  MaintenanceCost: 15
+  DailyIncome: 40
+--- !u!65 &-3775628133976733417
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

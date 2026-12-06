@@ -180,6 +180,7 @@ GameObject:
   - component: {fileID: 8917670927787821216}
   - component: {fileID: 7601898749700378084}
   - component: {fileID: 8161589715594879257}
+  - component: {fileID: 5722022414323431605}
   m_Layer: 6
   m_Name: SM_Buildings_BHOUSE
   m_TagString: Untagged
@@ -291,7 +292,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7bdf0875ed72644aaddc442da2c4300, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  houseBuilding: {fileID: 0}
   happiness: 100
+--- !u!65 &5722022414323431605
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5336893660241286053}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.6000013, y: 14.980002, z: 12.449999}
+  m_Center: {x: 0, y: 7.4900002, z: 0.7749977}
 --- !u!1 &7118555714681553779
 GameObject:
   m_ObjectHideFlags: 0

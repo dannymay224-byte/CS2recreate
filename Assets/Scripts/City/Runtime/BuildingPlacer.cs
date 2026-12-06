@@ -224,6 +224,7 @@ namespace City.Runtime
             if (building != null)
             {
                 building.SetRoadAccess(check.Road.Found, check.Road.RoadCell, def.requiresRoad);
+                building.Footprint=check.Footprint;
                 building.OnBuild();
             }
             var placed = new PlacedBuilding
@@ -240,13 +241,14 @@ namespace City.Runtime
             {
                 houseBuildings.Add(getcomp);
             }
+            CityAudio.BuildingPlaced(pos);
             return placed;
         }
 
         public bool Demolish(Vector2Int cell)
         {
             if (!Buildings.RemoveAt(cell, out var b)) return false;
-
+            var At = grid.FootprintCenterOnPlane(b.Footprint);
             if (b.View != null)
             {
                 var house = b.View.GetComponent<HouseBuilding>();
@@ -254,6 +256,7 @@ namespace City.Runtime
 
                 Destroy(b.View);
             }
+            CityAudio.Demolished(At);
 
             return true;
         }

@@ -179,8 +179,8 @@ GameObject:
   - component: {fileID: 1596813507158824567}
   - component: {fileID: 8917670927787821216}
   - component: {fileID: 4292379534531422136}
-  - component: {fileID: 6068734256367424850}
   - component: {fileID: -415965810282798825}
+  - component: {fileID: -4375925811805888899}
   m_Layer: 6
   m_Name: SM_Buildings_CawfeeShop
   m_TagString: Untagged
@@ -275,7 +275,25 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 6.3050003, z: -0.3}
   m_TimeToStationary: 0.5
---- !u!65 &6068734256367424850
+--- !u!114 &-415965810282798825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5336893660241286053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3307809e9150fb34ab9d67cb89a63a14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: 85e5f643226116244b48677478f6dfa9, type: 2}
+  Preview: {fileID: 7118555714681553779}
+  IsBuilt: 0
+  BuildCost: 500
+  MaintenanceCost: 15
+  DailyIncome: 40
+--- !u!65 &-4375925811805888899
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -294,25 +312,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 11.25937, y: 12.6887455, z: 10.932592}
-  m_Center: {x: 0, y: 6.3045454, z: -0.16339397}
---- !u!114 &-415965810282798825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5336893660241286053}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3307809e9150fb34ab9d67cb89a63a14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  data: {fileID: 11400000, guid: 85e5f643226116244b48677478f6dfa9, type: 2}
-  Preview: {fileID: 7118555714681553779}
-  IsBuilt: 0
-  maxWorkers: 15
-  entrancePoint: {fileID: 5008748156638874620}
+  m_Size: {x: 12.20002, y: 8.39538, z: 11.600012}
+  m_Center: {x: 0, y: 4.197687, z: 0.300004}
 --- !u!1 &7118555714681553779
 GameObject:
   m_ObjectHideFlags: 0

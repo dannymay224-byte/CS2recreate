@@ -189,10 +189,11 @@ namespace City.Runtime
         public bool Demolish(Vector2Int cell)
         {
             if (!Roads.Remove(BlockOf(cell))) return false;
-
+            var block = BlockOf(cell);
+            var At = TilePosition(block);
             var economy = EconomyManager.Instance;
             if (economy != null) economy.AddMoney(roadCost * refundRatio);
-
+            CityAudio.BuildingPlaced(At);
             return true;
         }
 
@@ -269,7 +270,8 @@ namespace City.Runtime
 
             var economy = EconomyManager.Instance;
             if (economy != null && !economy.Spend(roadCost)) return false;
-
+            var At = TilePosition(block);
+            CityAudio.RoadBuilt(At);
             return Roads.Add(block);
         }
 

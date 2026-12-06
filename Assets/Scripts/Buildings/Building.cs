@@ -11,6 +11,7 @@ public abstract class Building : MonoBehaviour
     public bool CanInteract { get; private set; } = false;
 
     public Vector2Int RoadCell { get; private set; }
+    public RectInt Footprint{get; set;}
     public bool RequiresRoad { get; private set; }
 
     public bool HasRoadAccess

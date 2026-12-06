@@ -37,6 +37,7 @@ namespace City.Runtime
         [Tooltip("Повертати будівлю фасадом до знайденої дороги.")]
         public bool faceRoad = true;
 
+        public int happinessBonus;
         public int cost;
     }
 }
