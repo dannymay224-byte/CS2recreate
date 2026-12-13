@@ -35,7 +35,9 @@ namespace City.Runtime
         [Tooltip("Скільки учасників тримати на дорогах.")]
         [FormerlySerializedAs("maxCars")]
         [SerializeField] int maxAgents = 24;
-
+        [SerializeField] float agentsPerResident = 0.1f;
+        [SerializeField] int minAgents;
+        [SerializeField] int maxAgentsPerRoadBlock = 2;
         [Tooltip("Метрів за секунду.")]
         [SerializeField] float speed = 9f;
 
@@ -101,15 +103,25 @@ namespace City.Runtime
             _root = new GameObject("Cars").transform;
             _root.SetParent(transform, false);
         }
+        int TargetAgentCount()
+        {
+            if (_blocks.Count == 0) return 0;
+            int residents = HouseBuilding.TotalResidents;
+            int demand = Mathf.FloorToInt(residents *agentsPerResident);
+            int clamped = Mathf.Clamp(demand, minAgents, maxAgents);
+            int capacity = _blocks.Count * Mathf.Max(1, maxAgentsPerRoadBlock);
+  
+            return Mathf.Min(clamped, capacity);
 
+        }
         void Update()
         {
             if (roads == null || agentPrefabs == null || agentPrefabs.Length == 0) return;
 
             RefreshBlocks();
+            EnsureCars();
             if (_blocks.Count == 0) return;
 
-            EnsureCars();
 
             // Крок у частках блоку: машина проходить блок за BlockSize / speed секунд.
             float step = speed * Time.deltaTime / Mathf.Max(0.01f, roads.BlockSize);
@@ -127,9 +139,24 @@ namespace City.Runtime
             _blocks.Clear();
             foreach (var block in roads.Roads.Cells) _blocks.Add(block);
         }
-
+        int _dbgTarget = -1;
+        int _dbgSpawned;
+        int _dbgRemoved;
         void EnsureCars()
         {
+            int target = TargetAgentCount();
+
+            if (target != _dbgTarget)
+            {
+                Debug.Log($"[traffic {name}] target {_dbgTarget} -> {target} | cars={_cars.Count} " +
+                          $"blocks={_blocks.Count} residents={HouseBuilding.TotalResidents} " +
+                          $"spawned={_dbgSpawned} removed={_dbgRemoved} frame={Time.frameCount}");
+                _dbgTarget = target;
+            }
+            while (_cars.Count>target)
+            {
+                RemoveCar(_cars[_cars.Count-1]);
+            }
             while (_cars.Count < maxAgents)
             {
                 var prefab = agentPrefabs[Random.Range(0, agentPrefabs.Length)];
@@ -143,6 +170,16 @@ namespace City.Runtime
                 _cars.Add(car);
 
                 if (!Respawn(car)) return; // вільних блоків більше немає, далі спавнити нема куди
+            }
+        }
+
+        void RemoveCar(Car car)
+        {
+            Release(car);
+            _cars.Remove(car);
+            if (car.View != null)
+            {
+                Destroy(car.View.gameObject);
             }
         }
 

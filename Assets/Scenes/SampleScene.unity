@@ -2533,7 +2533,10 @@ MonoBehaviour:
   roads: {fileID: 53350121}
   agentPrefabs:
   - {fileID: 1616406060653692748, guid: f71041fd118fbb34aa9d2dd6a1d96fce, type: 3}
-  maxAgents: 1
+  maxAgents: 40
+  agentsPerResident: 0.2
+  minAgents: 1
+  maxAgentsPerRoadBlock: 6
   speed: 0.4
   laneOffset: 0.15
   ignoreOccupancy: 1
@@ -5193,6 +5196,9 @@ MonoBehaviour:
   - {fileID: 7954715419065063505, guid: 10f4671cf44100d409a99458809783f8, type: 3}
   - {fileID: 771982215564958993, guid: 855cd82b21977fe458e741a8f5352a56, type: 3}
   maxAgents: 24
+  agentsPerResident: 0.1
+  minAgents: 2
+  maxAgentsPerRoadBlock: 1
   speed: 1
   laneOffset: 0.1
   ignoreOccupancy: 0
