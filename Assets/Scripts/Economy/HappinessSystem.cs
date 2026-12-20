@@ -9,24 +9,20 @@ public class HappinessSystem : MonoBehaviour
 {
     private Building _building;
     public HouseBuilding houseBuilding;
-    public int MaxNearbyBonus;
-    private int residents; 
-    private float income = 0f; 
-    private float expenses = 0f;
+    [Tooltip("Стеля бонусу від сусідніх парків і декорацій.")]
+    public int MaxNearbyBonus = 25;
     public int happiness;
-    private int unemployed;
-    public int nearbyRadius=4;
-    public void Awake() 
+    public int nearbyRadius = 4;
+    public void Awake()
     {
         houseBuilding = GetComponent<HouseBuilding>();
-                                       
+
+        // Без цього рядка _building лишався null, і весь скан сусідів виходив на першій перевірці.
+        _building = GetComponent<Building>();
     }
     public void Start()
     {
         InvokeRepeating(nameof(CalculateHappiness), 0f, 5f);
-        Debug.Log("TestValue");
-        //HouseBuilding buildingScript = building as HouseBuilding;
-
     }
 
     private int CalcNotWorking()
@@ -75,7 +71,7 @@ public class HappinessSystem : MonoBehaviour
             happiness -= 40;
         }
 
-        happiness -= CalcNotWorking();
+        happiness += CalcNotWorking();
 
         happiness += NearestBonuses(nearbyRadius);
         happiness = Mathf.Clamp(happiness, 0, 100);

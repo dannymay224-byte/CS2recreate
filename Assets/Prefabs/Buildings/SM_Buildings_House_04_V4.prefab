@@ -394,7 +394,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   houseBuilding: {fileID: 0}
-  MaxNearbyBonus: 0
+  MaxNearbyBonus: 25
   happiness: 100
   nearbyRadius: 4
 --- !u!65 &4534926929926060438

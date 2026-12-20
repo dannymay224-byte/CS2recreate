@@ -139,9 +139,6 @@ namespace City.Runtime
             _blocks.Clear();
             foreach (var block in roads.Roads.Cells) _blocks.Add(block);
         }
-        int _dbgTarget = -1;
-        int _dbgSpawned;
-        int _dbgRemoved;
         void EnsureCars()
         {
             int target = TargetAgentCount();
