@@ -56,7 +56,9 @@ namespace City.Runtime
             _renderer = go.AddComponent<MeshRenderer>();
 
             filter.sharedMesh = BuildMesh(r, cell);
-            _renderer.sharedMaterial = lineMaterial != null ? lineMaterial : CreateMaterial();
+            _renderer.sharedMaterial = lineMaterial != null
+                ? lineMaterial
+                : OverlayMaterial.Create(lineColor, "GridOverlay (runtime)");
             _renderer.shadowCastingMode = ShadowCastingMode.Off;
             _renderer.receiveShadows = false;
             _renderer.enabled = false;
@@ -90,26 +92,6 @@ namespace City.Runtime
             mesh.SetIndices(idx, MeshTopology.Lines, 0);
             mesh.RecalculateBounds();
             return mesh;
-        }
-
-        Material CreateMaterial()
-        {
-            var shader = Shader.Find("Universal Render Pipeline/Unlit");
-            if (shader == null) shader = Shader.Find("Unlit/Color");
-
-            var m = new Material(shader) { name = "GridOverlay (runtime)" };
-
-            // URP/Unlit за замовчуванням непрозорий, прозорість вмикається вручну.
-            m.SetFloat("_Surface", 1f);
-            m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
-            m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
-            m.SetFloat("_ZWrite", 0f);
-            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            m.renderQueue = (int)RenderQueue.Transparent;
-
-            m.SetColor("_BaseColor", lineColor);
-            m.SetColor("_Color", lineColor);
-            return m;
         }
 
         void Update()

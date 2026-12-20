@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Bank
   m_EditorClassIdentifier: 
   displayName: Bank
-  size: {x: 7, y: 8}
+  size: {x: 3, y: 3}
   prefab: {fileID: 5336893660241286053, guid: 0dd1566a4a2d0ae4f9a721129aef0ef1, type: 3}
+  groundRequirement: 0
+  allowRandomRotation: 0
   requiresRoad: 1
   roadSearchRing: 1
+  snapToRoad: 1
   faceRoad: 1
+  happinessBonus: 0
   cost: 0

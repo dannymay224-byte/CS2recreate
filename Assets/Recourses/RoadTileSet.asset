@@ -23,4 +23,4 @@ MonoBehaviour:
   cross: {fileID: 3351635067702010651, guid: f4402828bce58b54791119f89fa2df61, type: 3}
   spanInCells: 2
   tileScale: 4
-  heightOffset: 0.05
+  heightOffset: 0.1
