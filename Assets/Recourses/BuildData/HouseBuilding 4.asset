@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: HouseBuilding 4
   m_EditorClassIdentifier: 
   displayName: Home2
-  size: {x: 7, y: 8}
+  size: {x: 2, y: 3}
   prefab: {fileID: 7044817226657588981, guid: 340c96056a6e75448bd3ef7285d8e70d, type: 3}
+  groundRequirement: 0
+  allowRandomRotation: 0
   requiresRoad: 1
   roadSearchRing: 1
+  snapToRoad: 1
   faceRoad: 1
+  happinessBonus: 0
   cost: 0

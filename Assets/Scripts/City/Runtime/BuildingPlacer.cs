@@ -69,8 +69,21 @@ namespace City.Runtime
 
         [SerializeField] BuildingDef selected;
 
+        [Header("Поворот")]
+        [Tooltip("Клавіша повороту превʼю на 90 градусів.")]
+        [SerializeField] KeyCode rotateKey = KeyCode.R;
+
         public BuildingGrid Buildings { get; } = new BuildingGrid();
         public PlacementCheck LastCheck { get; private set; }
+
+        /// <summary>Чи вибрана будівля для розміщення. Сітка карти питає саме це.</summary>
+        public bool HasSelection => selected != null;
+
+        /// <summary>Вибрана будівля або null.</summary>
+        public BuildingDef Selected => selected;
+
+        /// <summary>Поворот, який гравець задав клавішею. Автоматично не змінюється.</summary>
+        public GridDirection Facing { get; private set; } = GridDirection.North;
 
         GameObject _ghost;
         BuildingDef _ghostDef;
@@ -98,6 +111,7 @@ namespace City.Runtime
         public void Select(BuildingDef def)
         {
             selected = def;
+            Facing = GridDirection.North;
             DestroyGhost();
         }
 
@@ -119,6 +133,9 @@ namespace City.Runtime
                 return;
             }
 
+            if (Input.GetKeyDown(rotateKey))
+                Facing = Facing.Rotated(1);
+
             if (!grid.TryGetCellUnderPointer(out var cell, out _))
             {
                 SetGhostActive(false);
@@ -135,13 +152,19 @@ namespace City.Runtime
         }
         // --- ядро: перевірка місця ---
 
-        /// <summary>
-        /// Перевіряє клітинку під курсором. Якщо faceRoad увімкнено — спершу шукає дорогу,
-        /// потім перераховує футпринт під новий поворот і перевіряє його ще раз.
-        /// </summary>
-    public PlacementCheck Evaluate(Vector2Int centerCell, BuildingDef def)
+        public PlacementCheck Evaluate(Vector2Int centerCell, BuildingDef def)
         {
-            var facing = GridDirection.North;
+            return Evaluate(centerCell, def, Facing);
+        }
+
+        /// <summary>
+        /// Перевіряє клітинку під курсором із заданим поворотом.
+        ///
+        /// Поворот сюди приходить від гравця і всередині не змінюється: будівля, яка сама
+        /// доверталась фасадом до дороги, не давала поставити себе збоку від дороги.
+        /// </summary>
+        public PlacementCheck Evaluate(Vector2Int centerCell, BuildingDef def, GridDirection facing)
+        {
             var footprint = CityGrid.Footprint(centerCell, def.size, facing);
 
             ICellOccupancy roads = roadSystem != null ? roadSystem.Occupancy : null;
@@ -150,13 +173,6 @@ namespace City.Runtime
             if (roads != null)
             {
                 RoadQuery.TryFindAdjacent(roads, footprint, def.roadSearchRing, out road);
-
-                if (def.faceRoad && road.Found && road.Side != facing)
-                {
-                    facing = road.Side;
-                    footprint = CityGrid.Footprint(centerCell, def.size, facing);
-                    RoadQuery.TryFindAdjacent(roads, footprint, def.roadSearchRing, out road);
-                }
 
                 if (def.snapToRoad && road.Found && road.Distance > 1)
                 {
@@ -194,6 +210,29 @@ namespace City.Runtime
 
             return new PlacementCheck(PlacementError.None, footprint, facing, road);
         }
+        /// <summary>
+        /// Чи можна забудувати саме цю клітинку. Потрібно для підсвітки футпринта по клітинках:
+        /// Evaluate каже лише "можна чи ні" на всю будівлю і не показує, яка клітинка заважає.
+        /// </summary>
+        public bool IsCellBuildable(Vector2Int cell, BuildingDef def)
+        {
+            if (grid == null) return false;
+            if (!grid.IsInsideTerrain(cell)) return false;
+
+            // Вимоги IsWater і IsBlocked перевіряються на весь футпринт разом, за принципом
+            // "хоч одна клітинка", тому по окремій клітинці їх не судимо: інакше коректне
+            // розміщення світилося б червоним.
+            if (def != null
+                && def.groundRequirement == BuildingDef.GroundRequirement.IsFlat
+                && !grid.IsFlat(cell))
+                return false;
+
+            var roads = roadSystem != null ? roadSystem.Occupancy : null;
+            if (roads != null && roads.Has(cell)) return false;
+
+            return !Buildings.IsOccupied(cell);
+        }
+
         // --- постановка ---
 
         public PlacedBuilding Place(PlacementCheck check, BuildingDef def)

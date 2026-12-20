@@ -31,5 +31,9 @@ namespace City.Core
         public static float Yaw(this GridDirection d) => (int)d * 90f;
 
         public static GridDirection Opposite(this GridDirection d) => (GridDirection)(((int)d + 2) & 3);
+
+        /// <summary>Поворот на задану кількість чвертей за годинниковою стрілкою.</summary>
+        public static GridDirection Rotated(this GridDirection d, int steps) =>
+            (GridDirection)((((int)d + steps) % 4 + 4) % 4);
     }
 }
