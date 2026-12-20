@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Supermarket
   m_EditorClassIdentifier: 
   displayName: Supermarket
-  size: {x: 6, y: 6}
+  size: {x: 3, y: 3}
   prefab: {fileID: 1400574106380988919, guid: 791867697cc6d8d47864b4f29e06735b, type: 3}
   groundRequirement: 0
   allowRandomRotation: 0

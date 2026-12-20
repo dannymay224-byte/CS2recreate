@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: CityHall
   m_EditorClassIdentifier: 
   displayName: City Hall
-  size: {x: 7, y: 8}
+  size: {x: 6, y: 6}
   prefab: {fileID: 5336893660241286053, guid: f0752cee4a9346545b75f8a260ccf246, type: 3}
+  groundRequirement: 0
+  allowRandomRotation: 0
   requiresRoad: 1
   roadSearchRing: 1
+  snapToRoad: 1
   faceRoad: 1
+  happinessBonus: 0
   cost: 0

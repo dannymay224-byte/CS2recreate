@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: IceCream
   m_EditorClassIdentifier: 
   displayName: Ice Cream
-  size: {x: 3, y: 3}
+  size: {x: 2, y: 2}
   prefab: {fileID: 3026607303339161155, guid: fd6ea424a66d830428863ff7ddb64391, type: 3}
   groundRequirement: 0
   allowRandomRotation: 0

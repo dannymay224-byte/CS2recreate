@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: CoffeeShop
   m_EditorClassIdentifier: 
   displayName: Coffee Shop
-  size: {x: 7, y: 8}
+  size: {x: 3, y: 3}
   prefab: {fileID: 5336893660241286053, guid: 6e198bae2e289b94c9fe874c40be57be, type: 3}
+  groundRequirement: 0
+  allowRandomRotation: 0
   requiresRoad: 1
   roadSearchRing: 1
+  snapToRoad: 1
   faceRoad: 1
+  happinessBonus: 0
   cost: 0

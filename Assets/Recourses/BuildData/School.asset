@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: School
   m_EditorClassIdentifier: 
   displayName: School
-  size: {x: 10, y: 13}
+  size: {x: 5, y: 6}
   prefab: {fileID: 3801280925377951899, guid: 83ac80fd98b90ff4392dabd10192381c, type: 3}
   groundRequirement: 0
   allowRandomRotation: 0
