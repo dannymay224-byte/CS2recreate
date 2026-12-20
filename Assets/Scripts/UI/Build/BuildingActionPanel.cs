@@ -40,9 +40,16 @@ public class BuildingActionPanel : MonoBehaviour
 
     public void Show(Building building)
     {
-        DemolishPanel.gameObject.SetActive(true);
+        if (building == null)
+        {
+            Hide();
+            return;
+        }
+
         _building = building;
+        DemolishPanel.SetActive(true);
         DemolishText.text = building.data.displayName;
+
         if (building.TryGetComponent(out HappinessSystem happinessSystem))
         {
             HappinessText.gameObject.SetActive(true);
@@ -52,16 +59,39 @@ public class BuildingActionPanel : MonoBehaviour
         {
             HappinessText.gameObject.SetActive(false);
         }
+
         if (building.TryGetComponent(out HouseBuilding houseBuilding))
         {
             ResidentsText.gameObject.SetActive(true);
-            UpdateResidentsUI(houseBuilding.Residents,houseBuilding.MaxLivingPeopleInHouse);
+            UpdateResidentsUI(houseBuilding.Residents, houseBuilding.MaxLivingPeopleInHouse);
+
+            IncomeText.gameObject.SetActive(true);
+            UpdateIncomeUI(houseBuilding.DailyIncome);
+
+            UpkeepText.gameObject.SetActive(true);
+            UpdateUpkeepUI(houseBuilding.DailyUpkeep);
+
+            NetText.gameObject.SetActive(true);
+            UpdateNetUI(houseBuilding.DailyIncome - houseBuilding.DailyUpkeep);
         }
         else
         {
             ResidentsText.gameObject.SetActive(false);
+            IncomeText.gameObject.SetActive(false);
+            UpkeepText.gameObject.SetActive(false);
+            NetText.gameObject.SetActive(false);
         }
 
+        if (building.TryGetComponent(out WorkBuilding workBuilding))
+        {
+            JobsText.gameObject.SetActive(true);
+            int totalJobs = workBuilding.TakenJobs + workBuilding.FreeJobs;
+            UpdateJobsUI(workBuilding.TakenJobs, totalJobs);
+        }
+        else
+        {
+            JobsText.gameObject.SetActive(false);
+        }
     }
     public void Hide()
     {
@@ -88,6 +118,24 @@ public class BuildingActionPanel : MonoBehaviour
     {
 
         ResidentsText.text = residents + "/" + total;
+    }
+    private void UpdateJobsUI(int jobs, int total)
+    {
+        JobsText.text = $"{jobs}/{total}";
+    }
+
+    private void UpdateIncomeUI(float income)
+    {
+        IncomeText.text = $"{income} / day";
+    }
+
+    private void UpdateUpkeepUI(float upkeep)
+    {
+        UpkeepText.text = $"{upkeep} / day";
+    }
+    private void UpdateNetUI(float net)
+    {
+        NetText.text = $"{net} / day";
     }
     void UpdateText(int happiness)
     {
