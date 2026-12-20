@@ -228,7 +228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3307809e9150fb34ab9d67cb89a63a14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: cf3d067a8030df940aae1fd810dba78e, type: 2}
   Preview: {fileID: 0}
   IsBuilt: 0
   BuildCost: 400
