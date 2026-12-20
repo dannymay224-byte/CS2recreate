@@ -8,6 +8,7 @@ public class WorkBuilding : Building
     public float DailyIncome = 40f;
     public int JobSlots = 6;
     public int TakenJobs { get; private set; }
+    public float DailyUpkeep { get; }
     public int FreeJobs => Mathf.Max(0, TakenJobs - JobSlots);
 
     public bool TryTakeJob()

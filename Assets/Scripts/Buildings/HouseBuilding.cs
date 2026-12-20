@@ -17,7 +17,8 @@ public class HouseBuilding : Building
     public float BuildCost = 500f;
     public float MaintenanceCost = 20f;
     public float TaxPerResident = 10f;
-
+    public float DailyIncome { get; }
+    public float DailyUpkeep { get; }
     public int Residents { get; private set; }
     public bool IsFull => Residents >= MaxLivingPeopleInHouse;
 
@@ -52,9 +53,9 @@ public class HouseBuilding : Building
             for (int y = area.yMin; y < area.yMax; y++)
             {
                 var other = buildingPlacer.Buildings.At(new Vector2Int(x, y));
+                if (other == null) continue;
                 if (other.View == null) continue;
                 var detection = other.View.GetComponent<WorkBuilding>();
-                if (other == null) continue;
                 if (other.View == gameObject) continue;
                 if(detection == null) continue;
                 if (detection.FreeJobs == 0) continue;

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SocialPlatforms;
 using UnityEngine.UI;
 
 public class BuildingActionPanel : MonoBehaviour
@@ -14,7 +15,12 @@ public class BuildingActionPanel : MonoBehaviour
     public TextMeshProUGUI DemolishText;
     private Building _building;
     public TextMeshProUGUI HappinessText;
-    
+    [SerializeField] private TextMeshProUGUI ResidentsText;
+    [SerializeField] private TextMeshProUGUI JobsText;
+    [SerializeField] private TextMeshProUGUI IncomeText;
+    [SerializeField] private TextMeshProUGUI UpkeepText;
+    [SerializeField] private TextMeshProUGUI NetText;
+    private float _timer;
     public void Awake()
     {
         if (Instance != null)
@@ -29,6 +35,7 @@ public class BuildingActionPanel : MonoBehaviour
     public void Start()
     {
         DemolishButton.onClick.AddListener(Destroy);
+        DemolishPanel.SetActive(false);
     }
 
     public void Show(Building building)
@@ -38,15 +45,23 @@ public class BuildingActionPanel : MonoBehaviour
         DemolishText.text = building.data.displayName;
         if (building.TryGetComponent(out HappinessSystem happinessSystem))
         {
-            HappinessText.gameObject.SetActive(true);   
+            HappinessText.gameObject.SetActive(true);
             UpdateHappinessUI(happinessSystem.GetHappiness());
-            
         }
         else
         {
             HappinessText.gameObject.SetActive(false);
         }
-        
+        if (building.TryGetComponent(out HouseBuilding houseBuilding))
+        {
+            ResidentsText.gameObject.SetActive(true);
+            UpdateResidentsUI(houseBuilding.Residents,houseBuilding.MaxLivingPeopleInHouse);
+        }
+        else
+        {
+            ResidentsText.gameObject.SetActive(false);
+        }
+
     }
     public void Hide()
     {
@@ -66,8 +81,13 @@ public class BuildingActionPanel : MonoBehaviour
     private void UpdateHappinessUI(int happiness)
     {
         
-        HappinessText.text = "Happiness: " + happiness + "/100";
+        HappinessText.text = happiness + "/100";
         UpdateText(happiness);
+    }
+    private void UpdateResidentsUI(int residents, int total)
+    {
+
+        ResidentsText.text = residents + "/" + total;
     }
     void UpdateText(int happiness)
     {

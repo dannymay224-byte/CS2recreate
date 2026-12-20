@@ -146,18 +146,11 @@ namespace City.Runtime
         {
             int target = TargetAgentCount();
 
-            if (target != _dbgTarget)
-            {
-                Debug.Log($"[traffic {name}] target {_dbgTarget} -> {target} | cars={_cars.Count} " +
-                          $"blocks={_blocks.Count} residents={HouseBuilding.TotalResidents} " +
-                          $"spawned={_dbgSpawned} removed={_dbgRemoved} frame={Time.frameCount}");
-                _dbgTarget = target;
-            }
             while (_cars.Count>target)
             {
                 RemoveCar(_cars[_cars.Count-1]);
             }
-            while (_cars.Count < maxAgents)
+            while (_cars.Count < target)
             {
                 var prefab = agentPrefabs[Random.Range(0, agentPrefabs.Length)];
                 if (prefab == null) return;
