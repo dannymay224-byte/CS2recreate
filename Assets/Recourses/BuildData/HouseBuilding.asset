@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HouseBuilding
   m_EditorClassIdentifier: 
   displayName: House
-  size: {x: 5, y: 5}
+  size: {x: 2, y: 3}
   prefab: {fileID: 5336893660241286053, guid: 91f5533153c294c48bd2bf84f25d771c, type: 3}
   groundRequirement: 0
   allowRandomRotation: 0

@@ -72,6 +72,9 @@ namespace City.Runtime
         public BuildingGrid Buildings { get; } = new BuildingGrid();
         public PlacementCheck LastCheck { get; private set; }
 
+        /// <summary>Чи вибрана будівля для розміщення. Сітка карти питає саме це.</summary>
+        public bool HasSelection => selected != null;
+
         GameObject _ghost;
         BuildingDef _ghostDef;
         Material _ghostMaterial;
